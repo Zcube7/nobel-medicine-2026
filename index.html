@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b101c">
+  <meta name="description" content="通过交互式膜电位实验理解 2026 年诺贝尔生理学或医学奖、光门控离子通道与光遗传学。">
+  <meta property="og:title" content="用光控制神经元 · 2026 诺贝尔生理学或医学奖">
+  <meta property="og:description" content="从一束蓝光到一次神经放电，了解光遗传学如何检验神经活动与行为的因果联系。">
+  <title>用光控制神经元 · 2026 诺贝尔生理学或医学奖</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="lab.js" defer></script>
+  <script src="story.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#main"><span class="brand-icon" aria-hidden="true"></span> 光遗传学 <span class="brand-en" lang="en">OPTOGENETICS</span></a>
+      <nav aria-label="章节">
+        <a href="#lab">互动实验</a><a href="#evidence">研究案例</a><a href="#history">发现历程</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art"><img src="assets/neuron.webp" alt="" width="1536" height="1024" fetchpriority="high"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow hero-kicker"><span></span>2026 诺贝尔生理学或医学奖</p>
+        <h1 id="hero-title">用光控制<br><em>神经元</em></h1>
+        <p class="hero-deck">让选定的神经细胞产生感光蛋白，研究者就能在指定时刻改变这些细胞的活动，并观察记忆、情绪或行为如何随之变化。</p>
+        <div class="hero-actions"><a class="primary" href="#lab">试着发出一次光脉冲 <span aria-hidden="true">↓</span></a><a class="link" href="https://news.ki.se/the-nobel-prize-to-the-pioneers-of-optogenetics-peter-hegemann-georg-nagel-and-karl-deisseroth">奖项官方介绍 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <p class="hero-caption">概念插图 · 蓝光照射神经元</p>
+    </section>
+
+    <section class="laureate-band" aria-labelledby="laureate-title">
+      <div class="wrap laureates">
+        <h2 id="laureate-title" class="eyebrow">获奖者</h2>
+        <div><strong>卡尔·戴瑟罗斯</strong><span lang="en">Karl Deisseroth</span></div>
+        <div><strong>彼得·黑格曼</strong><span lang="en">Peter Hegemann</span></div>
+        <div><strong>格奥尔格·纳格尔</strong><span lang="en">Georg Nagel</span></div>
+      </div>
+    </section>
+
+    <section class="wrap chapter" id="lab" aria-labelledby="lab-title">
+      <p class="eyebrow chapter-label">互动实验</p>
+      <div class="section-intro">
+        <h2 id="lab-title">一束光，什么时候<br class="wide-only">会让神经元放电？</h2>
+        <p>照射表达 <strong>通道视紫红质 2</strong>（ChR2）的神经元，看看电压曲线会怎样变化。再换成没有 ChR2 的神经元，用同样的光照做对比。</p>
+      </div>
+      <div class="lab" data-lab data-light="off" data-condition="chr2">
+        <div class="lab-controls">
+          <fieldset>
+            <legend>细胞条件</legend>
+            <div class="radio-options">
+              <label><input type="radio" name="lab-opsin" value="chr2" data-lab-condition checked><span>表达 ChR2</span></label>
+              <label><input type="radio" name="lab-opsin" value="control" data-lab-condition><span>无 ChR2</span></label>
+            </div>
+          </fieldset>
+          <div class="strength">
+            <label for="light-strength">模拟光刺激强度</label><output id="strength-readout" for="light-strength" data-lab-strength-value>70%</output>
+            <input type="range" id="light-strength" min="0" max="100" value="70" data-lab-strength aria-describedby="strength-hint">
+            <small id="strength-hint">做完一次，再把强度调到约 25% 试试。</small>
+          </div>
+          <div class="lab-actions"><button class="primary pulse" type="button" data-lab-pulse><span aria-hidden="true" class="pulse-icon">✦</span> 发出蓝光脉冲</button><button class="reset" type="button" data-lab-reset>重置</button></div>
+          <div class="gate" aria-hidden="true">
+            <span class="gate-out">膜外</span><span class="gate-in">膜内</span>
+            <span class="gate-membrane"></span><span class="gate-pore"></span>
+            <i class="ion ion-a">+</i><i class="ion ion-b">+</i><i class="ion ion-c">+</i>
+            <span class="gate-caption"><span class="gate-closed">ChR2 关闭</span><span class="gate-open">ChR2 打开</span><span class="gate-absent">无 ChR2</span></span>
+          </div>
+        </div>
+        <div class="lab-monitor">
+          <div class="monitor-head"><strong>膜电位</strong><span><i></i><span data-lab-light>蓝光关闭</span></span></div>
+          <canvas data-lab-chart width="660" height="252" role="img" aria-label="模拟膜电位随时间变化的曲线。光脉冲期间，若膜电位达到阈值，就会出现一个尖峰。">示意曲线。表达 ChR2 时，弱刺激可能只抬高膜电位，足够强的刺激可触发动作电位。无 ChR2 的对照在本模型里没有光诱发响应。</canvas>
+          <div class="lab-status" data-lab-status role="status">选择条件，再发出一次光脉冲。</div>
+        </div>
+      </div>
+      <p class="figure-note">教学示意。曲线、阈值和相对强度均为简化模型设定，动画放慢了过程。</p>
+
+      <div class="mechanism" aria-label="蓝光触发放电的过程">
+        <article><span class="mechanism-mark mark-light" aria-hidden="true">✦</span><h3>通道打开</h3><p>ChR2 是来自绿藻的感光蛋白。它位于细胞膜上，吸收蓝光后打开，让阳离子通过。<sup><a href="#ref-chr2" aria-label="参考文献 2">[2]</a></sup></p></article>
+        <article><span class="mechanism-mark mark-ion" aria-hidden="true">+<span>↓</span></span><h3>膜电位上升</h3><p>在典型生理条件下，净正电荷向细胞内流动。膜内原本相对较负，电压变得没那么负，这叫去极化。</p></article>
+        <article><span class="mechanism-mark mark-spike" aria-hidden="true"><i></i></span><h3>达到阈值才放电</h3><p>电压升到足以触发放电时，神经元自身的放电机制产生一次短暂电脉冲，也就是动作电位。<sup><a href="#ref-boyden" aria-label="参考文献 3">[3]</a></sup></p></article>
+      </div>
+      <details class="science-note"><summary>深入一点 · 为什么这个示意实验有对照？</summary><p>把照光保持一致，只改变有没有 ChR2，可以检验模型中的光响应是否依赖这个通道。真实研究通常还比较照光与关光，并设置适合问题的对照，例如匹配照光但只表达荧光蛋白的组。这样才能评估观察到的变化是否来自目标细胞的活动。除了 ChR2 这类兴奋工具，光遗传学也可以用其他光敏蛋白抑制细胞活动。</p></details>
+    </section>
+
+    <section class="evidence" id="evidence" aria-labelledby="evidence-title">
+      <div class="wrap chapter">
+        <p class="eyebrow chapter-label">原始研究</p>
+        <div class="section-intro">
+          <h2 id="evidence-title">从神经活动<br class="wide-only">到可观察的行为</h2>
+          <p>看到某群细胞在行为发生时活跃，只能建立关联。研究者可以用光改变特定细胞或连接的活动，再用对照检验行为是否也会改变。</p>
+        </div>
+        <div class="case-study" data-cases>
+          <div class="case-tabs" aria-label="选择研究案例" data-case-nav>
+            <a id="tab-memory" href="#memory" data-case-tab>记忆</a><a id="tab-emotion" href="#emotion" data-case-tab>情绪</a><a id="tab-behavior" href="#behavior" data-case-tab>行为</a>
+          </div>
+          <article class="case-panel" id="memory" aria-labelledby="case-memory-title" data-case-panel>
+            <div class="case-copy"><p class="eyebrow">Liu 等 · 2012 · Nature</p><h3 id="case-memory-title">激活一组细胞，会唤起与恐惧记忆有关的反应吗？</h3><p>研究者标记小鼠在恐惧学习时活跃的海马齿状回细胞。之后把小鼠放进一个不同的环境，用光重新激活这些细胞，并记录它停止移动的时间，这种反应称为冻结。</p><p>重新激活后，冻结行为增加。两种对照在照光时都未出现同样的反应：一种经过相同训练但只表达荧光蛋白，另一种表达 ChR2 但未经恐惧条件训练。</p><a class="link" href="https://pubmed.ncbi.nlm.nih.gov/22441246/">阅读原始论文 <span aria-hidden="true">↗</span></a></div>
+            <div class="case-flow"><div><small>操控对象</small><strong>学习时活跃的齿状回细胞</strong></div><span aria-hidden="true">↓</span><div><small>观察指标</small><strong>冻结行为增加</strong></div><p>结果支持在该实验条件下，激活这组细胞足以诱发与记忆提取相关的冻结反应。</p></div>
+          </article>
+          <article class="case-panel" id="emotion" aria-labelledby="case-emotion-title" data-case-panel>
+            <div class="case-copy"><p class="eyebrow">Tye 等 · 2011 · Nature</p><h3 id="case-emotion-title">同一条神经连接能双向改变焦虑样行为吗？</h3><p>研究团队用光操控小鼠杏仁核中的一条神经连接。它从基底外侧杏仁核伸向中央杏仁核，称为神经投射。研究者记录小鼠在开放、暴露区域的探索行为。</p><p>兴奋这条投射时，焦虑样行为短暂减弱。抑制同一投射时，焦虑样行为增多。</p><a class="link" href="https://pubmed.ncbi.nlm.nih.gov/21389985/">阅读原始论文 <span aria-hidden="true">↗</span></a></div>
+            <div class="case-flow"><div><small>操控对象</small><strong>杏仁核中的特定投射</strong></div><span aria-hidden="true">↓</span><div><small>观察指标</small><strong>焦虑样行为随操控方向改变</strong></div><p>研究用小鼠的探索行为来度量焦虑样反应。结论对应所测试的连接和实验情境。</p></div>
+          </article>
+          <article class="case-panel" id="behavior" aria-labelledby="case-behavior-title" data-case-panel>
+            <div class="case-copy"><p class="eyebrow">Adamantidis 等 · 2007 · Nature</p><h3 id="case-behavior-title">哪些神经元能让睡眠更容易转为清醒？</h3><p>研究者选择小鼠外侧下丘脑中产生食欲素的神经元，用光增加它们的活动，然后记录小鼠的睡眠与清醒状态。</p><p>刺激提高了小鼠从慢波睡眠或快速眼动睡眠转入清醒的概率。</p><a class="link" href="https://pubmed.ncbi.nlm.nih.gov/17943086/">阅读原始论文 <span aria-hidden="true">↗</span></a></div>
+            <div class="case-flow"><div><small>操控对象</small><strong>外侧下丘脑的食欲素神经元</strong></div><span aria-hidden="true">↓</span><div><small>观察指标</small><strong>睡眠转为清醒的概率提高</strong></div><p>研究展示了特定细胞群的活动如何改变一次睡眠状态转换发生的可能性。</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap chapter history" id="history" aria-labelledby="history-title">
+      <p class="eyebrow chapter-label">发现历程</p>
+      <h2 id="history-title">从绿藻到神经科学</h2>
+      <ol class="timeline">
+        <li><time datetime="2002">2002</time><div><h3>发现可由光直接打开的离子通道</h3><p>纳格尔、黑格曼及同事证明莱茵衣藻的 ChR1 是光门控质子通道。</p></div><a href="#ref-chr1" aria-label="查看 2002 年参考文献">[1]</a></li>
+        <li><time datetime="2003">2003</time><div><h3>确认 ChR2 是光门控阳离子通道</h3><p>同一研究方向辨认出可通透多种阳离子的 ChR2，并展示它可以赋予其他细胞光敏性。</p></div><a href="#ref-chr2" aria-label="查看 2003 年参考文献">[2]</a></li>
+        <li><time datetime="2005">2005</time><div><h3>用光控制体外培养的哺乳动物神经元</h3><p>Boyden、张锋、Bamberg、纳格尔和戴瑟罗斯用 ChR2 展示毫秒级的神经元放电控制。</p></div><a href="#ref-boyden" aria-label="查看 2005 年参考文献">[3]</a></li>
+        <li><time datetime="2007">2007</time><div><h3>把光控方法用于活体小鼠</h3><p>Adamantidis 等在自由活动的小鼠中，用光改变特定神经元的活动，观察睡眠和清醒之间的转换。</p></div><a href="#ref-sleep" aria-label="查看 2007 年参考文献">[4]</a></li>
+        <li><time datetime="2026">2026</time><div><h3>获得诺贝尔生理学或医学奖</h3><p>获奖理由为他们关于光门控离子通道和光遗传学的发现。</p></div><a href="#ref-nobel" aria-label="查看诺贝尔奖官方来源">[7]</a></li>
+      </ol>
+    </section>
+
+    <section class="sources" aria-labelledby="sources-title">
+      <div class="wrap chapter">
+        <p class="eyebrow chapter-label">继续阅读</p>
+        <h2 id="sources-title">参考资料</h2>
+        <ol class="source-list">
+          <li id="ref-chr1"><a href="https://pubmed.ncbi.nlm.nih.gov/12089443/">Nagel 等 · ChR1 与光门控质子通道</a><span>Science · 2002</span></li>
+          <li id="ref-chr2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC283525/">Nagel 等 · ChR2 与光门控阳离子通道</a><span>PNAS · 2003</span></li>
+          <li id="ref-boyden"><a href="https://pubmed.ncbi.nlm.nih.gov/16116447/">Boyden 等 · 毫秒级光控神经活动</a><span>Nature Neuroscience · 2005</span></li>
+          <li id="ref-sleep"><a href="https://pubmed.ncbi.nlm.nih.gov/17943086/">Adamantidis 等 · 食欲素神经元与觉醒</a><span>Nature · 2007</span></li>
+          <li id="ref-tye"><a href="https://pubmed.ncbi.nlm.nih.gov/21389985/">Tye 等 · 杏仁核投射与焦虑样行为</a><span>Nature · 2011</span></li>
+          <li id="ref-liu"><a href="https://pubmed.ncbi.nlm.nih.gov/22441246/">Liu 等 · 光激活与恐惧记忆提取</a><span>Nature · 2012</span></li>
+          <li id="ref-nobel"><a href="https://news.ki.se/the-nobel-prize-to-the-pioneers-of-optogenetics-peter-hegemann-georg-nagel-and-karl-deisseroth">卡罗琳斯卡医学院 · 获奖者与获奖理由</a><span>官方介绍 · 2026</span></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>2026 诺贝尔生理学或医学奖 · 科普展示</span><a href="https://github.com/Zcube7/nobel-medicine-2026">GitHub 源码 <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
