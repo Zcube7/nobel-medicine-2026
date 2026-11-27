@@ -199,6 +199,7 @@ footer { border-top: 1px solid #24354f; }
   .laureates strong { font-size: clamp(.71rem, 3.15vw, .92rem); }
   .laureates div span { font-size: clamp(.58rem, 2.45vw, .76rem); }
   .section-intro { grid-template-columns: 1fr; gap: 13px; margin-bottom: 24px; }
+  .section-intro h2 { text-wrap: balance; }
   .section-intro p { justify-self: start; }
   .wide-only { display: none; }
   .lab { grid-template-columns: 1fr; }
